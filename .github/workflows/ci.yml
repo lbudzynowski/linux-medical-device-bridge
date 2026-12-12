@@ -1,0 +1,92 @@
+name: CI and source release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medical-bridge-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify reviewed public snapshot
+        run: python3 scripts/check-release.py
+      - name: Prepare test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/test-venv"
+          "$RUNNER_TEMP/test-venv/bin/python" -m pip install google-auth requests
+      - name: Fetch exact upstream BlueZ 5.85 source
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/bluez"
+          git -C "$RUNNER_TEMP/bluez" fetch --depth 1 https://github.com/bluez/bluez.git f6f6abf8d5ccf3c4bc42cf578c4ef7ab6c2ec9d9
+          git -C "$RUNNER_TEMP/bluez" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/bluez" rev-parse HEAD)" = f6f6abf8d5ccf3c4bc42cf578c4ef7ab6c2ec9d9
+      - name: Run synthetic regression tests without network
+        shell: bash
+        run: |
+          set -euo pipefail
+          py="$RUNNER_TEMP/test-venv/bin/python"
+          # The isolated network namespace runs tests as the runner user, not root.
+          offline=(sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" --)
+          (cd omron-hdp && "${offline[@]}" "$py" test_receiver.py && "${offline[@]}" "$py" -m unittest -v test_sheets_push)
+          (cd accu-chek-ble && "${offline[@]}" "$py" -m unittest -v test_accu test_pipeline test_glucose_sheets)
+          "${offline[@]}" "$py" bluez/test-hdp-mode.py "$RUNNER_TEMP/bluez" before
+          git -C "$RUNNER_TEMP/bluez" apply --check "$GITHUB_WORKSPACE/bluez/bluez-5.85-hdp-mode.patch"
+          git -C "$RUNNER_TEMP/bluez" apply "$GITHUB_WORKSPACE/bluez/bluez-5.85-hdp-mode.patch"
+          "${offline[@]}" "$py" bluez/test-hdp-mode.py "$RUNNER_TEMP/bluez" after
+
+  release:
+    name: Publish reviewed source prerelease
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create immutable versioned source release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check-release.py
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          version="$(cat VERSION)"
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; leaving unchanged."
+            exit 0
+          fi
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          if git rev-parse --verify "refs/tags/$tag" >/dev/null 2>&1; then
+            test "$(git rev-list -n1 "$tag")" = "$GITHUB_SHA"
+          else
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git tag -a "$tag" "$GITHUB_SHA" -m "Linux Medical Device Bridge $tag"
+            git push origin "refs/tags/$tag"
+          fi
+          mkdir -p dist
+          archive="linux-medical-device-bridge-$version.tar.gz"
+          git archive --format=tar.gz --prefix="linux-medical-device-bridge-$version/" -o "dist/$archive" "$GITHUB_SHA"
+          (cd dist && sha256sum "$archive" > SHA256SUMS && sha256sum -c SHA256SUMS)
+          gh release create "$tag" "dist/$archive" dist/SHA256SUMS --verify-tag --prerelease --title "Linux Medical Device Bridge $tag" --notes-file RELEASE_NOTES.md
+          gh release view "$tag" --json tagName,isPrerelease,isDraft,url,assets
