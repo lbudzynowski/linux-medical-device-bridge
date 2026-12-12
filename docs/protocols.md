@@ -13,7 +13,7 @@ The tested fix is confined to the comparison in `profiles/health/hdp.c:check_cha
 + if (mode != L2CAP_MODE_STREAMING)
 ```
 
-These are two separate comparisons, shown together for clarity, not an apply-ready patch. The returned BR/EDR L2CAP modes are ERTM (0x03) and Streaming (0x04). See [BlueZ btio source](https://kernel.googlesource.com/pub/scm/bluetooth/bluez.git/+/refs/tags/5.85/btio/btio.c) and [HDP source](https://kernel.googlesource.com/pub/scm/bluetooth/bluez.git/+/refs/tags/5.85/profiles/health/hdp.c). Current upstream fix status has not been established here. Do not downgrade security updates or disable authentication to reproduce this result.
+These are two separate comparisons, shown together for clarity, not an apply-ready patch. The returned BR/EDR L2CAP modes are ERTM (0x03) and Streaming (0x04). See [BlueZ btio source](https://kernel.googlesource.com/pub/scm/bluetooth/bluez.git/+/refs/tags/5.85/btio/btio.c) and [HDP source](https://kernel.googlesource.com/pub/scm/bluetooth/bluez.git/+/refs/tags/5.85/profiles/health/hdp.c). Upstream subsequently removed the Health plugin ([commit](https://github.com/bluez/bluez/commit/e2551c5b9809605b402b47d1c8c3b922c9d2acca)). This patch applies only to BlueZ 5.85 with HDP support; it does not restore the plugin in versions without it. Do not downgrade security updates or disable authentication to reproduce this result.
 
 ```mermaid
 sequenceDiagram
@@ -70,7 +70,7 @@ sequenceDiagram
     L->>L: Resume discovery
 ```
 
-Stopping the receiver's own scan before connecting resolved the observed connection failure. No firmware modification, clock write or history deletion is required. The implementation is limited to the tested units and record format.
+Stopping the receiver's own scan before connecting resolved the observed connection failure. No firmware modification, clock write or history deletion is required. The implementation requests only the most recent stored record, not full history or an arbitrary older record, and is limited to the tested units and record format.
 
 BLE Glucose uses little-endian fields and SFLOAT concentration. The mg/dL conversion in the tested path is concentration in kg/L multiplied by 100,000. Measurements flagged as mol/L are rejected rather than silently misinterpreted. The optional time-offset field and sensor status change the payload layout. See [Bluetooth SIG Glucose Service](https://www.bluetooth.com/specifications/specs/glucose-service-1-0/).
 
