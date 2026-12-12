@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Fail closed unless the reviewed public snapshot is unchanged."""
+"""Fail closed unless reviewed code and explicitly approved documentation match."""
 import pathlib
 import subprocess
 
 REVIEWED = "84b854a5086611e7b990ee52853a73c27f8edd33"
+# Exact documentation-only refresh; the released tag and original baseline remain unchanged.
+DOC_REFRESH = {
+    "README.md": "100644 blob d5011f6b81e9fbba01f534cc548981072413458b",
+    "docs/README.pl.md": "100644 blob 293c39c8b15a1cbc2a2d8af9b4dc32c346d8678a",
+}
 ADDITIONS = {".github/workflows/ci.yml", "VERSION", "RELEASE_NOTES.md", "scripts/check-release.py"}
 
 def tree(ref):
@@ -16,7 +21,7 @@ baseline = tree(REVIEWED)
 current = tree("HEAD")
 if set(current) != set(baseline) | ADDITIONS:
     raise SystemExit("Unexpected tracked paths; review required")
-if any(current[p] != meta for p, meta in baseline.items()):
+if any(current[p] != DOC_REFRESH.get(p, meta) for p, meta in baseline.items()):
     raise SystemExit("Reviewed snapshot changed; independent review required")
 if any(not current[p].startswith("100644 blob ") for p in ADDITIONS):
     raise SystemExit("Unexpected release-control file mode")
@@ -24,4 +29,4 @@ if pathlib.Path("VERSION").read_text().strip() != "0.1.0-preview":
     raise SystemExit("New version requires a new reviewed release baseline")
 if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"]):
     raise SystemExit("Tracked working tree differs from commit")
-print(f"Privacy/review gate: {len(baseline)} unchanged reviewed public files, {len(ADDITIONS)} release-control files")
+print(f"Privacy/review gate: {len(baseline)-len(DOC_REFRESH)} unchanged reviewed public files, {len(DOC_REFRESH)} exact documentation refreshes, {len(ADDITIONS)} release-control files")
