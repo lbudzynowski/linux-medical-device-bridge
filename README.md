@@ -1,8 +1,22 @@
-# Linux Medical Device Bridge
+<h1 align="center">Linux Medical Device Bridge</h1>
+<p align="center"><strong>Giving existing medical devices a second life on modern Linux.</strong></p>
 
-**Giving existing medical devices a second life on modern Linux.**
+<p align="center">
+  <img alt="Ubuntu 26.04" src="https://img.shields.io/badge/Ubuntu-26.04-E95420?logo=ubuntu&amp;logoColor=white">
+  <img alt="BlueZ 5.85" src="https://img.shields.io/badge/BlueZ-5.85-2474B5?logo=bluetooth&amp;logoColor=white">
+  <img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?logo=python&amp;logoColor=white">
+  <img alt="Physical interoperability verified" src="https://img.shields.io/badge/Device%20interoperability-verified-238636">
+</p>
+
+<p align="center"><a href="docs/protocols.md">Technical notes</a> · <a href="docs/README.pl.md">Polski</a> · <a href="SECURITY.md">Security &amp; privacy</a></p>
 
 A community interoperability project connecting two Bluetooth medical devices directly to a Linux computer, without requiring a phone or a vendor cloud service for routine transfers.
+
+## From a legacy Bluetooth failure to a working integration
+
+The key discovery was a mismatch between Bluetooth mode enumerations in the BlueZ HDP stack. A two-line correction restored the tested legacy blood pressure monitor's data channel. A separate BLE receiver solved the glucose meter's connection issue by stopping its own discovery before connecting.
+
+The result is a local-first, phone-independent collection pipeline. Fresh ordinary transfers from both devices were confirmed in December 2026; the generic public source distribution is still undergoing review.
 
 ## Devices
 
@@ -30,6 +44,12 @@ See [technical notes](docs/protocols.md) for the HDP and BLE formats, the histor
 
 ![IEEE 11073 SFLOAT bit layout](docs/sfloat.svg)
 
+### Historical alternative protocol
+
+![Historical SPP GMD record](docs/spp-record.svg)
+
+This layout documents the earlier SPP investigation, not the deployed HDP receiver. The 16-bit systolic field occupies bytes 11–12.
+
 ## Validation and limitations
 
 - Tested on Ubuntu 26.04, amd64, using BlueZ 5.85 with the HDP correction.
@@ -40,6 +60,6 @@ See [technical notes](docs/protocols.md) for the HDP and BLE formats, the histor
 
 ## Publication status
 
-Initial public technical documentation. General-purpose installation scripts, source distribution and licensing review are separate release steps. No personal measurements, device identifiers, private infrastructure details, credentials, proprietary APKs or raw captures are included.
+Public technical documentation and diagrams are available. The generalized source, synthetic regression tests, systemd templates and installation guide are being reviewed privately for publication. No public installable release or CI badge is claimed yet. No personal measurements, device identifiers, private infrastructure details, credentials, proprietary APKs or raw captures are included.
 
 Device names belong to their respective owners; this independent project is not affiliated with or endorsed by the manufacturers.
