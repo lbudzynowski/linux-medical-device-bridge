@@ -16,12 +16,14 @@ Projekt pokazuje dwie niezależne, fizycznie sprawdzone ścieżki odbioru danych
 
 ## Dokumentacja
 
+- [Pobierz wydanie źródłowe v0.1.0-preview i sumy kontrolne](https://github.com/lbudzynowski/linux-medical-device-bridge/releases/tag/v0.1.0-preview)
+- [Weryfikacja CI i publikacji](https://github.com/lbudzynowski/linux-medical-device-bridge/actions/runs/48989139781)
 - [Instalacja i testy offline (EN)](installation.md)
 - [Protokoły, format SFLOAT i diagramy komunikacji (EN)](protocols.md)
 - [Bezpieczeństwo i prywatność (EN)](../SECURITY.md)
 - [Strona główna projektu (EN)](../README.md)
 
-Kod przenośny, testy i instrukcje instalacji są publicznie dostępne jako eksperymentalna wersja źródłowa **v0.1.0-preview**. Wdrożenie referencyjne i fizyczna interoperacyjność obu urządzeń są potwierdzone. Testy offline wersji publicznej: scenariusz Omrona, 6 testów eksportera Omrona, 16 testów Accu-Chek i 20 przypadków testowych BlueZ (10 przed i 10 po poprawce) — zaliczone. Nie potwierdzono instalacji uogólnionej wersji na czystym systemie, jej uprawnień systemd/D-Bus ani restartu całego hosta. Nie należy obniżać poziomu zabezpieczeń Bluetooth ani cofać aktualizacji bezpieczeństwa w celu uruchomienia projektu.
+Kod przenośny, testy i instrukcje instalacji są publicznie dostępne jako eksperymentalna wersja źródłowa **v0.1.0-preview**. Wdrożenie referencyjne i fizyczna interoperacyjność obu urządzeń są potwierdzone. Właściciel potwierdził również instalację i test zmodyfikowanego BlueZ na drugim komputerze. Testy offline wersji publicznej: scenariusz Omrona, 6 testów eksportera Omrona, 16 testów Accu-Chek i 20 przypadków testowych BlueZ (10 przed i 10 po poprawce) — zaliczone. Nie potwierdzono instalacji uogólnionej wersji na czystym systemie, jej uprawnień systemd/D-Bus ani restartu całego hosta. Upstream usunął profil HDP ([commit](https://github.com/bluez/bluez/commit/e2551c5b9809605b402b47d1c8c3b922c9d2acca)); poprawka dotyczy BlueZ 5.85 z HDP. Nie należy obniżać poziomu zabezpieczeń Bluetooth ani cofać aktualizacji bezpieczeństwa w celu uruchomienia projektu.
 
 Licencje: [MIT](../LICENSES/MIT.txt) dla własnego kodu i dokumentacji, [GPL-2.0-or-later](../LICENSES/GPL-2.0-or-later.txt) dla poprawki BlueZ oraz harnessu. [Pochodzenie i zakres licencji](../LICENSES/PROVENANCE.md).
 
