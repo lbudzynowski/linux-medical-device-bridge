@@ -5,10 +5,11 @@
   <img alt="Ubuntu 26.04" src="https://img.shields.io/badge/Ubuntu-26.04-E95420?logo=ubuntu&amp;logoColor=white">
   <img alt="BlueZ 5.85" src="https://img.shields.io/badge/BlueZ-5.85-2474B5?logo=bluetooth&amp;logoColor=white">
   <img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?logo=python&amp;logoColor=white">
+  <img alt="Source preview" src="https://img.shields.io/badge/source-v0.1.0--preview-orange">
   <img alt="Physical interoperability verified" src="https://img.shields.io/badge/Device%20interoperability-verified-238636">
 </p>
 
-<p align="center"><a href="docs/protocols.md">Technical notes</a> · <a href="docs/README.pl.md">Polski</a> · <a href="SECURITY.md">Security &amp; privacy</a></p>
+<p align="center"><a href="docs/installation.md">Installation &amp; tests</a> · <a href="docs/protocols.md">Technical notes</a> · <a href="docs/README.pl.md">Polski</a> · <a href="SECURITY.md">Security &amp; privacy</a></p>
 
 A community interoperability project connecting two Bluetooth medical devices directly to a Linux computer, without requiring a phone or a vendor cloud service for routine transfers.
 
@@ -16,7 +17,7 @@ A community interoperability project connecting two Bluetooth medical devices di
 
 The key discovery was a mismatch between Bluetooth mode enumerations in the BlueZ HDP stack. A two-line correction restored the tested legacy blood pressure monitor's data channel. A separate BLE receiver solved the glucose meter's connection issue by stopping its own discovery before connecting.
 
-The result is a local-first, phone-independent collection pipeline. Fresh ordinary transfers from both devices were confirmed in December 2026; the generic public source distribution is still undergoing review.
+The result is a local-first, phone-independent collection pipeline. Fresh ordinary transfers from both devices were confirmed in December 2026, including independently checked entries in the production spreadsheet. The generalized source is now public as an experimental preview.
 
 ## Devices
 
@@ -52,14 +53,25 @@ This layout documents the earlier SPP investigation, not the deployed HDP receiv
 
 ## Validation and limitations
 
-- Tested on Ubuntu 26.04, amd64, using BlueZ 5.85 with the HDP correction.
-- Both device-to-local-storage-to-spreadsheet paths were demonstrated with real devices.
+| Scope | Status |
+| --- | --- |
+| Reference production deployment (Ubuntu 26.04 amd64) | Verified |
+| Physical Omron HDP and Accu-Chek BLE interoperability in the reference deployment | Verified |
+| Fresh end-to-end transfers to a private spreadsheet | Verified, December 2026 |
+| Public source preview: isolated offline regression tests | Passed |
+| Clean-host installation, systemd/D-Bus permissions and whole-host restart of the public adaptation | Not yet verified |
+
+Offline verification covered the Omron session scenario, 6 Omron exporter tests, 16 Accu-Chek tests and 10 BlueZ harness cases both before and after the patch (20 checks). The patch applies cleanly to the tested BlueZ 5.85 source. Tests used generated fixtures and mocked Google responses; no live Google OAuth validation of the public adaptation is claimed.
 - The HDP receiver supports the observed custom configuration and report format; this is not a universal IEEE 11073 implementation.
 - Clean installation on a second system and whole-host restart have not been independently demonstrated.
 - This is a data interoperability project, not a medical device, clinical validation, diagnostic tool or therapy recommendation. Verify readings against the device display. Do not rely on this software for alarms or treatment decisions.
 
 ## Publication status
 
-Public technical documentation and diagrams are available. The generalized source, synthetic regression tests, systemd templates and installation guide are being reviewed privately for publication. No public installable release or CI badge is claimed yet. No personal measurements, device identifiers, private infrastructure details, credentials, proprietary APKs or raw captures are included.
+**v0.1.0-preview — experimental source edition.** The reviewed source, synthetic tests, [manual installation guide](docs/installation.md), [BlueZ correction](bluez/bluez-5.85-hdp-mode.patch), generic systemd templates and optional spreadsheet exporters are available in this repository. No installable binary package, automatic installer or public CI result is claimed. This is not an in-place upgrade of an existing deployment. No personal measurements, device identifiers, private infrastructure details, credentials, proprietary APKs or raw captures are included.
+
+## License
+
+Original project code and documentation: [MIT](LICENSES/MIT.txt). The BlueZ patch and regression harness: [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt). See [licensing and provenance](LICENSES/PROVENANCE.md).
 
 Device names belong to their respective owners; this independent project is not affiliated with or endorsed by the manufacturers.
