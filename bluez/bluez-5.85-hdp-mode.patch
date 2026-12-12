@@ -1,0 +1,23 @@
+SPDX-License-Identifier: GPL-2.0-or-later
+Upstream: BlueZ 5.85, profiles/health/hdp.c
+Copyright (C) 2010 GSyC/LibreSoft, Universidad Rey Juan Carlos.
+
+diff --git a/profiles/health/hdp.c b/profiles/health/hdp.c
+--- a/profiles/health/hdp.c
++++ b/profiles/health/hdp.c
+@@ -902,12 +902,13 @@ static gboolean check_channel_conf(struct hdp_channel *chan)
+ 	g_io_channel_unref(io);
+ 
++	/* BT_IO_OPT_MODE returns the kernel L2CAP mode for BR/EDR. */
+ 	switch (chan->config) {
+ 	case HDP_RELIABLE_DC:
+-		if (mode != BT_IO_MODE_ERTM)
++		if (mode != L2CAP_MODE_ERTM)
+ 			return FALSE;
+ 		break;
+ 	case HDP_STREAMING_DC:
+-		if (mode != BT_IO_MODE_STREAMING)
++		if (mode != L2CAP_MODE_STREAMING)
+ 			return FALSE;
+ 		break;
+ 	default:

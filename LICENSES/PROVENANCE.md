@@ -1,0 +1,5 @@
+# Licensing and provenance
+
+The patch in bluez/bluez-5.85-hdp-mode.patch modifies BlueZ 5.85 profiles/health/hdp.c. Upstream notice: Copyright (C) 2010 GSyC/LibreSoft, Universidad Rey Juan Carlos. SPDX-License-Identifier: GPL-2.0-or-later. Source: https://github.com/bluez/bluez/blob/5.85/profiles/health/hdp.c . The upstream COPYING text is included as GPL-2.0-or-later.txt. The patch and the BlueZ regression harness (which extracts and compiles the upstream function) are to be distributed under GPL-2.0-or-later. Preserve upstream notices in modified source. No BlueZ binary packages are shipped.
+
+The independent Python receivers/exporters, service templates, synthetic tests and project documentation are licensed under MIT (see MIT.txt), as approved by the project owner. The MIT grant applies only to original project materials, not upstream BlueZ or third-party assets. The two files under bluez/ are GPL-2.0-or-later; the upstream licence text retains its own notices. This directory does not relicense third-party material. No proprietary APKs or vendor source are distributed. Device photos are external links; redistribution rights have not been established.

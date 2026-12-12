@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+[Unit]
+Description=Send when a new glucose measurement is written
+
+[Path]
+PathChanged=/var/lib/accu-glucose/measurements.csv
+PathChanged=/var/lib/accu-glucose
+
+[Install]
+WantedBy=multi-user.target

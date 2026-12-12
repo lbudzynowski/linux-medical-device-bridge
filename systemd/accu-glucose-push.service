@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+[Unit]
+Description=Send new Accu-Chek results to the private owner-selected workbook glucose tab
+ConditionPathExists=/var/lib/accu-glucose/measurements.csv
+
+[Service]
+Type=oneshot
+User=medicalbridge
+StateDirectory=accu-glucose-push
+StateDirectoryMode=0700
+EnvironmentFile=/etc/medical-bridge/sheets.env
+LoadCredential=google.json:/etc/medical-bridge/google.json
+Environment=GOOGLE_APPLICATION_CREDENTIALS=%d/google.json
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+TimeoutStartSec=45s
+ExecStart=/usr/bin/python3 -u /usr/local/lib/medical-bridge/accu-chek-ble/glucose_sheets.py

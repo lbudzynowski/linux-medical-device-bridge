@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+[Unit]
+Description=Watch for the next local Omron record
+
+[Path]
+PathChanged=/var/lib/omron-hdp/measurements.csv
+PathChanged=/var/lib/omron-hdp
+
+[Install]
+WantedBy=multi-user.target
