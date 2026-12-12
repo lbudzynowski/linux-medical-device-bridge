@@ -26,7 +26,7 @@ The result is a local-first, phone-independent collection pipeline. Fresh ordina
 | --- | --- |
 | [Product photograph — Medaval](https://www.medaval.ie/images/devices/Omron/BP792IT.jpg) | [Product photograph — Medme](https://media.medme.pl/catalog/product/cache/9bb9d677791f8666003e194c8a94aeff/6/6/66b91d3e82740_291939_1b76.jpg) |
 | Bluetooth Classic HDP / IEEE 11073 | Bluetooth LE Glucose Service (0x1808) |
-| Fresh measurement transferred successfully | Stored and fresh measurements transferred successfully |
+| Fresh measurement transferred successfully | Latest stored reading transferred successfully (including a fresh reading); no full-history import |
 
 External photo references: [Medaval model page](https://www.medaval.ie/resources/EN/devices/Omron-BP792IT-HEM-7081-IT.html) and [Medme product page](https://www.medme.pl/produkt/accuchek-instant-glukometr-1-szt-291939). The photos are linked, not redistributed; their reuse licences have not been established. Other regional variants are not claimed to be compatible.
 

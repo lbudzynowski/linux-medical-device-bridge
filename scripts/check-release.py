@@ -7,7 +7,9 @@ import subprocess
 REVIEWED = "84b854a5086611e7b990ee52853a73c27f8edd33"
 # Exact documentation-only refresh; the released tag and original baseline remain unchanged.
 DOC_REFRESH = {
-    "README.md": "100644 blob d5011f6b81e9fbba01f534cc548981072413458b",
+    "README.md": "100644 blob 689897de1d5e24a1e62be4399c64fffd7f73ec79",
+    "docs/installation.md": "100644 blob 9612aec13f1128e29cefa7b4dc1620e358b56ff6",
+    "docs/protocols.md": "100644 blob 114d8ab6777ab8dfe3f9e7964bdaa1d00cef3b23",
     "docs/README.pl.md": "100644 blob 293c39c8b15a1cbc2a2d8af9b4dc32c346d8678a",
 }
 ADDITIONS = {".github/workflows/ci.yml", "VERSION", "RELEASE_NOTES.md", "scripts/check-release.py"}
