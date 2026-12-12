@@ -5,11 +5,12 @@
   <img alt="Ubuntu 26.04" src="https://img.shields.io/badge/Ubuntu-26.04-E95420?logo=ubuntu&amp;logoColor=white">
   <img alt="BlueZ 5.85" src="https://img.shields.io/badge/BlueZ-5.85-2474B5?logo=bluetooth&amp;logoColor=white">
   <img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?logo=python&amp;logoColor=white">
-  <img alt="Source preview" src="https://img.shields.io/badge/source-v0.1.0--preview-orange">
+  <a href="https://github.com/lbudzynowski/linux-medical-device-bridge/releases/tag/v0.1.0-preview"><img alt="Source preview" src="https://img.shields.io/badge/release-v0.1.0--preview-orange"></a>
+  <a href="https://github.com/lbudzynowski/linux-medical-device-bridge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/lbudzynowski/linux-medical-device-bridge/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Physical interoperability verified" src="https://img.shields.io/badge/Device%20interoperability-verified-238636">
 </p>
 
-<p align="center"><a href="docs/installation.md">Installation &amp; tests</a> · <a href="docs/protocols.md">Technical notes</a> · <a href="docs/README.pl.md">Polski</a> · <a href="SECURITY.md">Security &amp; privacy</a></p>
+<p align="center"><a href="https://github.com/lbudzynowski/linux-medical-device-bridge/releases/tag/v0.1.0-preview">Download source release</a> · <a href="docs/installation.md">Installation &amp; tests</a> · <a href="docs/protocols.md">Technical notes</a> · <a href="docs/README.pl.md">Polski</a> · <a href="SECURITY.md">Security &amp; privacy</a></p>
 
 A community interoperability project connecting two Bluetooth medical devices directly to a Linux computer, without requiring a phone or a vendor cloud service for routine transfers.
 
@@ -37,7 +38,7 @@ Both receivers persist records locally before attempting a spreadsheet export. S
 
 ## The BlueZ discovery
 
-A legacy HDP connection could be established but failed channel-configuration validation. In the tested BlueZ 5.85 code, `check_channel_conf()` in `profiles/health/hdp.c` compared the returned kernel L2CAP mode to a different enumeration. Comparing against the kernel mode constants instead resolved the observed problem.
+A legacy HDP connection could be established but failed channel-configuration validation. In the tested BlueZ 5.85 code, `check_channel_conf()` in `profiles/health/hdp.c` compared the returned kernel L2CAP mode to a different enumeration. Comparing against the kernel mode constants instead resolved the observed problem. Upstream subsequently removed the Health plugin ([commit](https://github.com/bluez/bluez/commit/e2551c5b9809605b402b47d1c8c3b922c9d2acca)); this patch targets BlueZ 5.85 with HDP support, not current versions without HDP. Do not downgrade security updates to obtain the old plugin.
 
 ![Two different mode enumerations and the fix](docs/bluez-modes.svg)
 
@@ -58,6 +59,7 @@ This layout documents the earlier SPP investigation, not the deployed HDP receiv
 | Reference production deployment (Ubuntu 26.04 amd64) | Verified |
 | Physical Omron HDP and Accu-Chek BLE interoperability in the reference deployment | Verified |
 | Fresh end-to-end transfers to a private spreadsheet | Verified, December 2026 |
+| Patched BlueZ component on a second computer | Installed and tested (owner-confirmed) |
 | Public source preview: isolated offline regression tests | Passed |
 | Clean-host installation, systemd/D-Bus permissions and whole-host restart of the public adaptation | Not yet verified |
 
@@ -68,7 +70,7 @@ Offline verification covered the Omron session scenario, 6 Omron exporter tests,
 
 ## Publication status
 
-**v0.1.0-preview — experimental source edition.** The reviewed source, synthetic tests, [manual installation guide](docs/installation.md), [BlueZ correction](bluez/bluez-5.85-hdp-mode.patch), generic systemd templates and optional spreadsheet exporters are available in this repository. No installable binary package, automatic installer or public CI result is claimed. This is not an in-place upgrade of an existing deployment. No personal measurements, device identifiers, private infrastructure details, credentials, proprietary APKs or raw captures are included.
+**v0.1.0-preview — experimental source edition.** The reviewed source, synthetic tests, [manual installation guide](docs/installation.md), [BlueZ correction](bluez/bluez-5.85-hdp-mode.patch), generic systemd templates and optional spreadsheet exporters are available in this repository. The [source archive and SHA-256 checksums](https://github.com/lbudzynowski/linux-medical-device-bridge/releases/tag/v0.1.0-preview) are available as a GitHub prerelease. [Public CI and release automation passed](https://github.com/lbudzynowski/linux-medical-device-bridge/actions/runs/48989139781). No installable binary package or automatic installer is claimed. This is not an in-place upgrade of an existing deployment. No personal measurements, device identifiers, private infrastructure details, credentials, proprietary APKs or raw captures are included.
 
 ## License
 
